@@ -1,0 +1,14 @@
+[Unit]
+Description=iii Engine Routing Hub
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/iii --config /etc/iii/config.yaml
+WorkingDirectory=/var/lib/iii
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=iii TypeScript Caller Worker
+After=network.target
+
+[Service]
+Environment=III_URL=ws://<GATEWAY_PRIVATE_IP>:49134
+ExecStart=/usr/bin/npm run dev
+WorkingDirectory=/opt/quickstart/workers/caller-worker
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

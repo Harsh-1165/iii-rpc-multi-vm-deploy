@@ -1,0 +1,37 @@
+workers:
+  - name: iii-worker-manager
+    config:
+      host: 0.0.0.0
+      port: 49134
+
+  - name: iii-state
+    config:
+      adapter:
+        name: kv
+        config:
+          store_method: file_based
+          file_path: /var/lib/iii/data/state_store.db
+
+  - name: iii-http
+    config:
+      host: 0.0.0.0
+      port: 3111
+      default_timeout: 30000
+
+  - name: iii-observability
+    config:
+      enabled: true
+      service_name: iii
+      exporter: memory
+      memory_max_spans: 10000
+      metrics_enabled: true
+      metrics_exporter: memory
+      logs_enabled: true
+      logs_exporter: memory
+      logs_console_output: true
+      sampling_ratio: 1.0
+
+  - name: iii-queue
+    config:
+      adapter:
+        name: builtin

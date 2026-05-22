@@ -1,0 +1,15 @@
+[Unit]
+Description=iii Python Math Worker
+After=network.target
+
+[Service]
+Environment=III_URL=ws://<GATEWAY_PRIVATE_IP>:49134
+ExecStart=/opt/quickstart/workers/math-worker/venv/bin/python math_worker.py
+WorkingDirectory=/opt/quickstart/workers/math-worker
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
